@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1489,15 +1490,14 @@
 Language: ${lang === 'Bengali' ? 'Bengali (বাংলা script)' : 'English'}.
 Return ONLY a valid JSON array with objects having keys: "question" (string), "options" (array of exactly 4 strings), "correctIndex" (integer 0-3), "explanation" (string).`;
 
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(state.apiKey)}`;
             const res = await fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 contents: [{ parts: [{ text: prompt }] }],
                 generationConfig: {
-                  responseMimeType: 'application/json',
-                  temperature: 0.7
+                  responseMimeType: 'application/json'
                 }
               })
             });
@@ -1932,3 +1932,4 @@ Return ONLY a valid JSON array with objects having keys: "question" (string), "o
   </script>
 </body>
 </html>
+```
