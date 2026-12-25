@@ -215,58 +215,10 @@
                   Login <i class="fa-solid fa-lock-open ml-1 text-xs"></i>
                 </button>
               </div>
-            </div>
 
-            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span><i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Zero-Crash Safe Storage</span>
-              <span class="font-semibold text-indigo-600">Classes 6–10</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: STUDENT EXAM RUNNER ==================== -->
-    <section id="view-quiz" class="hidden fade-in">
-      <!-- Sticky Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mb-5 flex flex-wrap items-center justify-between gap-3 sticky top-20 z-20">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="quiz-lang-badge" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-100 text-indigo-800">EN</span>
-            <h2 id="quiz-title" class="font-bold text-slate-900 text-sm sm:text-base truncate">Exam Title</h2>
-          </div>
-          <p id="quiz-student-meta" class="text-xs text-slate-500 font-medium mt-0.5"></p>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <div id="quiz-timer-box" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-mono font-bold text-sm sm:text-base flex items-center gap-2 transition">
-            <i class="fa-regular fa-clock text-teal-400"></i>
-            <span id="quiz-timer">00:00</span>
-          </div>
-          <button type="button" onclick="app.confirmSubmitQuiz()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow-sm transition">
-            Submit Exam
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
-        <!-- Question Area -->
-        <div class="lg:col-span-3 bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-7 flex flex-col justify-between min-h-[380px]">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
-              <span id="quiz-q-counter" class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-lg">Question 1 of 5</span>
-              <span id="quiz-marks-meta" class="text-xs font-semibold text-slate-500">+1 Mark</span>
-            </div>
-            <h3 id="quiz-q-text" class="mt-5 text-base sm:text-xl font-bold text-slate-900 leading-relaxed"></h3>
-            <div id="quiz-options" class="mt-5 space-y-2.5"></div>
-          </div>
-
-          <div class="mt-8 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <button type="button" id="btn-mark-review" onclick="app.toggleMarkReview()" class="px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold transition">
-                <i class="fa-regular fa-bookmark mr-1"></i> Mark for Review
-              </button>
-              <button type="button" onclick="app.clearResponse()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs sm:text-sm font-semibold transition">
-                Clear
+              <button type="button" onclick="app.unlockTeacher('sheetbank')" class="mt-3 w-full py-2.5 px-4 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-file-excel text-emerald-600"></i>
+                <span>Upload Google Sheet Question Bank</span>
               </button>
             </div>
             <div class="flex items-center gap-2">
@@ -362,6 +314,9 @@
           </button>
           <button type="button" id="t-tab-generator" onclick="app.switchTeacherTab('generator')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
             <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> AI Generator
+          </button>
+          <button type="button" id="t-tab-sheetbank" onclick="app.switchTeacherTab('sheetbank')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
+            <i class="fa-solid fa-table-list mr-1"></i> Sheet Bank
           </button>
           <button type="button" id="t-tab-exams" onclick="app.switchTeacherTab('exams')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:bg-slate-100">
             <i class="fa-solid fa-folder-open mr-1"></i> My Exams
@@ -582,6 +537,131 @@
         </div>
       </div>
 
+      <!-- TAB 2B: GOOGLE SHEET / CSV QUESTION BANK IMPORTER -->
+      <div id="t-panel-sheetbank" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left: Import Methods -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-file-excel"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">Import Google Sheet / CSV Bank</h3>
+                  <p class="text-xs text-slate-500">Zero API quota &bull; Full Bengali (বাংলা) &amp; English support</p>
+                </div>
+              </div>
+
+              <!-- Method A: Direct Google Sheet URL -->
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-full bg-emerald-600 text-white inline-flex items-center justify-center text-[10px]">A</span>
+                  Direct Google Sheet Link
+                </div>
+                <input id="sb-sheet-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/SHEET_ID/edit..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-emerald-500 bg-white" />
+                <button id="btn-sb-fetch" type="button" onclick="app.fetchFromGoogleSheet()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-cloud-arrow-down"></i>
+                  <span>Fetch from Google Sheet</span>
+                </button>
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                  Make sure the sheet sharing is set to <strong>"Anyone with the link can view"</strong>. Reads the <code>Master_Bank</code> tab automatically.
+                </p>
+              </div>
+
+              <!-- Method B: Upload CSV File -->
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="w-5 h-5 rounded-full bg-indigo-600 text-white inline-flex items-center justify-center text-[10px]">B</span>
+                  Upload CSV File (UTF-8)
+                </div>
+                <label class="w-full py-4 px-4 bg-white hover:bg-indigo-50/50 border-2 border-dashed border-indigo-300 rounded-2xl text-indigo-800 font-semibold text-xs sm:text-sm transition flex flex-col items-center justify-center gap-1.5 cursor-pointer text-center">
+                  <i class="fa-solid fa-upload text-lg text-indigo-600"></i>
+                  <span>Tap to select <strong>.csv</strong> exported from Google Sheets</span>
+                  <span class="text-[11px] font-normal text-slate-500">Headers: id, class, board, subject, chapter, lang, difficulty, q, optA–D, correctIndex, explanation</span>
+                  <input id="sb-csv-file" type="file" accept=".csv,text/csv" class="hidden" onchange="app.handleCsvBankUpload(event)" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Offline Bank Summary & Create Exam -->
+          <div class="lg:col-span-6 space-y-5">
+            <!-- Generate Exam from Sheet Bank -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-slate-900 text-base"><i class="fa-solid fa-bolt text-amber-500 mr-1.5"></i> Create Exam from Sheet Bank</h3>
+                <span id="sb-total-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">0 Questions</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Class</label>
+                  <select id="sb-filter-class" onchange="app.updateSheetBankFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="ALL">All Classes</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Subject</label>
+                  <select id="sb-filter-subject" onchange="app.updateSheetBankFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="ALL">All Subjects</option>
+                  </select>
+                </div>
+                <div class="col-span-2">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Chapter (অধ্যায়)</label>
+                  <select id="sb-filter-chapter" onchange="app.updateSheetBankMatchCount()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-teal-500 font-bn">
+                    <option value="ALL">All Chapters</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Language</label>
+                  <select id="sb-filter-lang" onchange="app.updateSheetBankMatchCount()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="ALL">All Languages</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Difficulty</label>
+                  <select id="sb-filter-diff" onchange="app.updateSheetBankMatchCount()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="ALL">All Levels</option>
+                  </select>
+                </div>
+                <div class="col-span-2">
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Question Count</label>
+                  <select id="sb-filter-count" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="5">5 Questions</option>
+                    <option value="10" selected>10 Questions</option>
+                    <option value="15">15 Questions</option>
+                    <option value="20">20 Questions</option>
+                    <option value="30">30 Questions</option>
+                    <option value="50">50 Questions</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="sb-match-info" class="text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
+                Matching questions available: <span id="sb-match-count" class="font-extrabold text-teal-700">0</span>
+              </div>
+
+              <button type="button" onclick="app.generateExamFromSheetBank()" class="w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                <i class="fa-solid fa-shuffle"></i>
+                <span>Generate Exam from Sheet Bank</span>
+              </button>
+            </div>
+
+            <!-- Breakdown Summary -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h4 class="font-bold text-slate-900 text-sm">Imported Bank Breakdown</h4>
+                <button type="button" onclick="app.clearSheetBank()" class="text-xs font-bold text-rose-600 hover:bg-rose-50 px-2.5 py-1 rounded-lg transition">
+                  <i class="fa-solid fa-trash-can mr-1"></i> Clear Bank
+                </button>
+              </div>
+              <div id="sb-summary-list" class="space-y-2 max-h-56 overflow-y-auto pr-1 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- TAB 3: MY EXAMS -->
       <div id="t-panel-exams" class="hidden">
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
@@ -726,7 +806,8 @@
         EXAMS: 'cta_v2_exams',
         SUBS: 'cta_v2_submissions',
         PIN: 'cta_v2_pin',
-        API_KEY: 'cta_v2_gemini_key'
+        API_KEY: 'cta_v2_gemini_key',
+        SHEET_BANK: 'cta_sheet_bank'
       };
 
       function safeReadJSON(key, fallback) {
@@ -966,6 +1047,7 @@
       const state = {
         exams: safeReadJSON(STORAGE_KEYS.EXAMS, null) || [...SAMPLE_EXAMS],
         submissions: safeReadJSON(STORAGE_KEYS.SUBS, null) || [...SAMPLE_SUBMISSIONS],
+        sheetBank: safeReadJSON(STORAGE_KEYS.SHEET_BANK, []) || [],
         pin: String(safeReadJSON(STORAGE_KEYS.PIN, '1234')),
         apiKey: String(safeReadJSON(STORAGE_KEYS.API_KEY, '')),
         draftQuestions: [],
@@ -1384,13 +1466,13 @@
         },
 
         // ---------- TEACHER AUTH & NAVIGATION ----------
-        unlockTeacher() {
+        unlockTeacher(targetTab = 'overview') {
           const input = document.getElementById('teacher-pin-input');
           if (input.value.trim() === state.pin) {
             input.value = '';
             document.getElementById('set-api-key').value = state.apiKey;
             showView('view-teacher');
-            this.switchTeacherTab('overview');
+            this.switchTeacherTab(targetTab || 'overview');
             toast('Welcome, Somu Sarkar!', 'success');
           } else {
             toast('Incorrect PIN. Default is 1234.', 'error');
@@ -1403,7 +1485,7 @@
         },
 
         switchTeacherTab(tab) {
-          ['overview', 'generator', 'exams', 'results', 'settings'].forEach(t => {
+          ['overview', 'generator', 'sheetbank', 'exams', 'results', 'settings'].forEach(t => {
             document.getElementById(`t-panel-${t}`).classList.toggle('hidden', t !== tab);
             const btn = document.getElementById(`t-tab-${t}`);
             btn.className = t === tab
@@ -1412,6 +1494,7 @@
           });
           if (tab === 'overview') this.renderOverviewTab();
           if (tab === 'generator') this.renderDraft();
+          if (tab === 'sheetbank') this.renderSheetBankTab();
           if (tab === 'exams') this.renderExamsTab();
           if (tab === 'results') this.renderResultsTab();
         },
@@ -1696,8 +1779,295 @@ Return ONLY a valid JSON array with objects having keys: "question" (string), "o
           copyText(url);
         },
 
-        copyExamUrl(code) {
-          copyText(getExamShareUrl(code));
+        // ---------- GOOGLE SHEET / CSV QUESTION BANK IMPORTER ----------
+        parseRFC4180CSV(text) {
+          const clean = String(text || '').replace(/^\uFEFF/, '');
+          const rows = [];
+          let row = [];
+          let field = '';
+          let inQuotes = false;
+
+          for (let i = 0; i < clean.length; i++) {
+            const c = clean[i];
+            const next = clean[i + 1];
+            if (inQuotes) {
+              if (c === '"' && next === '"') {
+                field += '"';
+                i++;
+              } else if (c === '"') {
+                inQuotes = false;
+              } else {
+                field += c;
+              }
+            } else {
+              if (c === '"') {
+                inQuotes = true;
+              } else if (c === ',') {
+                row.push(field.trim());
+                field = '';
+              } else if (c === '\r' && next === '\n') {
+                row.push(field.trim());
+                if (row.some(cell => cell !== '')) rows.push(row);
+                row = [];
+                field = '';
+                i++;
+              } else if (c === '\n' || c === '\r') {
+                row.push(field.trim());
+                if (row.some(cell => cell !== '')) rows.push(row);
+                row = [];
+                field = '';
+              } else {
+                field += c;
+              }
+            }
+          }
+          row.push(field.trim());
+          if (row.some(cell => cell !== '')) rows.push(row);
+          return rows;
+        },
+
+        extractGoogleSheetId(rawUrl) {
+          const m = String(rawUrl || '').match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+          return m ? m[1] : '';
+        },
+
+        importCsvTextIntoBank(csvText, sourceLabel = 'CSV') {
+          const rows = this.parseRFC4180CSV(csvText);
+          if (rows.length < 2) {
+            toast('No question rows found in the file.', 'warning');
+            return;
+          }
+          const headers = rows[0].map(h => h.toLowerCase().trim());
+          const col = (name) => headers.indexOf(name.toLowerCase());
+
+          const idxId = col('id');
+          const idxClass = col('class');
+          const idxBoard = col('board');
+          const idxSubject = col('subject');
+          const idxChapter = col('chapter');
+          const idxLang = col('lang');
+          const idxDiff = col('difficulty');
+          const idxQ = col('q');
+          const idxA = col('optA');
+          const idxB = col('optB');
+          const idxC = col('optC');
+          const idxD = col('optD');
+          const idxCorrect = col('correctIndex');
+          const idxExp = col('explanation');
+
+          if (idxQ === -1 || idxA === -1 || idxB === -1) {
+            toast('Invalid headers. Required: q, optA, optB, optC, optD, correctIndex.', 'error');
+            return;
+          }
+
+          const imported = [];
+          for (let i = 1; i < rows.length; i++) {
+            const r = rows[i];
+            const qText = (r[idxQ] || '').trim();
+            if (!qText) continue;
+            const options = [
+              r[idxA] || '',
+              r[idxB] || '',
+              idxC !== -1 ? (r[idxC] || '') : '',
+              idxD !== -1 ? (r[idxD] || '') : ''
+            ].map(o => String(o).trim());
+            if (options.filter(Boolean).length < 2) continue;
+
+            const rawLang = (idxLang !== -1 ? r[idxLang] : 'bn') || 'bn';
+            const normLang = rawLang.toLowerCase().startsWith('en') ? 'English' : 'Bengali';
+            const ci = idxCorrect !== -1 ? parseInt(r[idxCorrect], 10) : 0;
+
+            imported.push({
+              id: (idxId !== -1 && r[idxId]) ? r[idxId] : `SB_${Date.now()}_${i}`,
+              className: (idxClass !== -1 && r[idxClass]) ? String(r[idxClass]).replace(/[^0-9]/g, '') || r[idxClass] : '10',
+              board: (idxBoard !== -1 && r[idxBoard]) ? r[idxBoard] : 'WBBSE',
+              subject: (idxSubject !== -1 && r[idxSubject]) ? r[idxSubject] : 'Physical Science',
+              chapter: (idxChapter !== -1 && r[idxChapter]) ? r[idxChapter] : 'General',
+              language: normLang,
+              difficulty: (idxDiff !== -1 && r[idxDiff]) ? r[idxDiff] : 'Medium',
+              question: qText,
+              options,
+              correctIndex: Number.isInteger(ci) ? Math.min(3, Math.max(0, ci)) : 0,
+              explanation: (idxExp !== -1 && r[idxExp]) ? r[idxExp] : ''
+            });
+          }
+
+          if (!imported.length) {
+            toast('Could not parse any valid questions from the CSV.', 'error');
+            return;
+          }
+
+          state.sheetBank = imported;
+          safeWriteJSON(STORAGE_KEYS.SHEET_BANK, state.sheetBank);
+          this.renderSheetBankTab();
+          toast(`Imported ${imported.length} questions from ${sourceLabel}!`, 'success');
+        },
+
+        async fetchFromGoogleSheet() {
+          const url = document.getElementById('sb-sheet-url').value.trim();
+          const sheetId = this.extractGoogleSheetId(url);
+          if (!sheetId) {
+            toast('Paste a valid Google Sheet URL containing /spreadsheets/d/ID/.', 'warning');
+            return;
+          }
+          const btn = document.getElementById('btn-sb-fetch');
+          const orig = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Fetching Sheet...</span>`;
+
+          const primaryUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=Master_Bank`;
+          const fallbackUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv`;
+
+          try {
+            let res = await fetch(primaryUrl);
+            if (!res.ok) res = await fetch(fallbackUrl);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const text = await res.text();
+            this.importCsvTextIntoBank(text, 'Google Sheet');
+          } catch (err) {
+            console.warn('Sheet fetch error:', err);
+            toast('Could not fetch sheet directly. Ensure it is shared as "Anyone with the link" or upload the CSV file.', 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = orig;
+          }
+        },
+
+        handleCsvBankUpload(event) {
+          const file = event.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            this.importCsvTextIntoBank(e.target.result, file.name);
+            event.target.value = '';
+          };
+          reader.readAsText(file, 'UTF-8');
+        },
+
+        clearSheetBank() {
+          if (!state.sheetBank.length) return;
+          showModal({
+            title: 'Clear Imported Sheet Bank?',
+            html: `This will remove all <strong>${state.sheetBank.length}</strong> imported questions from this device's offline Sheet Bank.`,
+            buttons: [
+              { label: 'Cancel' },
+              {
+                label: 'Clear Bank',
+                className: 'px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white',
+                onClick: () => {
+                  state.sheetBank = [];
+                  safeWriteJSON(STORAGE_KEYS.SHEET_BANK, []);
+                  this.renderSheetBankTab();
+                  toast('Imported Sheet Bank cleared.', 'info');
+                }
+              }
+            ]
+          });
+        },
+
+        renderSheetBankTab() {
+          const bank = state.sheetBank;
+          document.getElementById('sb-total-badge').textContent = `${bank.length} Question${bank.length === 1 ? '' : 's'}`;
+
+          const sumEl = document.getElementById('sb-summary-list');
+          if (!bank.length) {
+            sumEl.innerHTML = '<div class="text-slate-400 text-center py-4 border border-dashed border-slate-200 rounded-xl">No questions imported yet. Paste a Google Sheet link or upload a CSV file.</div>';
+          } else {
+            const groups = {};
+            bank.forEach(q => {
+              const key = `Class ${q.className} • ${q.subject} • ${q.chapter}`;
+              groups[key] = (groups[key] || 0) + 1;
+            });
+            sumEl.innerHTML = Object.entries(groups).map(([k, v]) => `
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="font-medium text-slate-800 font-bn truncate">${escapeHtml(k)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 font-bold shrink-0">${v}</span>
+              </div>
+            `).join('');
+          }
+
+          this.updateSheetBankFilters(true);
+        },
+
+        updateSheetBankFilters(resetAll = false) {
+          const bank = state.sheetBank;
+          const clsSel = document.getElementById('sb-filter-class');
+          const subSel = document.getElementById('sb-filter-subject');
+          const chSel = document.getElementById('sb-filter-chapter');
+          const langSel = document.getElementById('sb-filter-lang');
+          const diffSel = document.getElementById('sb-filter-diff');
+
+          const fill = (sel, values, allLabel, keepVal) => {
+            const cur = resetAll ? 'ALL' : (keepVal || sel.value || 'ALL');
+            const uniq = [...new Set(values.filter(Boolean))];
+            sel.innerHTML = `<option value="ALL">${allLabel}</option>` + uniq.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+            sel.value = uniq.includes(cur) ? cur : 'ALL';
+          };
+
+          fill(clsSel, bank.map(q => q.className), 'All Classes');
+          const afterCls = bank.filter(q => clsSel.value === 'ALL' || q.className === clsSel.value);
+          fill(subSel, afterCls.map(q => q.subject), 'All Subjects');
+          const afterSub = afterCls.filter(q => subSel.value === 'ALL' || q.subject === subSel.value);
+          fill(chSel, afterSub.map(q => q.chapter), 'All Chapters');
+          fill(langSel, bank.map(q => q.language), 'All Languages');
+          fill(diffSel, bank.map(q => q.difficulty), 'All Levels');
+
+          this.updateSheetBankMatchCount();
+        },
+
+        getFilteredSheetBank() {
+          const cls = document.getElementById('sb-filter-class').value;
+          const sub = document.getElementById('sb-filter-subject').value;
+          const ch = document.getElementById('sb-filter-chapter').value;
+          const lang = document.getElementById('sb-filter-lang').value;
+          const diff = document.getElementById('sb-filter-diff').value;
+          return state.sheetBank.filter(q =>
+            (cls === 'ALL' || q.className === cls) &&
+            (sub === 'ALL' || q.subject === sub) &&
+            (ch === 'ALL' || q.chapter === ch) &&
+            (lang === 'ALL' || q.language === lang) &&
+            (diff === 'ALL' || q.difficulty === diff)
+          );
+        },
+
+        updateSheetBankMatchCount() {
+          const count = this.getFilteredSheetBank().length;
+          document.getElementById('sb-match-count').textContent = count;
+        },
+
+        generateExamFromSheetBank() {
+          const pool = [...this.getFilteredSheetBank()];
+          if (!pool.length) {
+            toast('No matching questions found. Import a sheet or adjust filters.', 'warning');
+            return;
+          }
+          const reqCount = parseInt(document.getElementById('sb-filter-count').value, 10) || 10;
+          // Fisher-Yates shuffle
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          const picked = pool.slice(0, Math.min(reqCount, pool.length));
+          const first = picked[0];
+
+          state.editingCode = null;
+          state.draftQuestions = picked.map(q => ({
+            question: q.question,
+            options: [...q.options],
+            correctIndex: q.correctIndex,
+            explanation: q.explanation
+          }));
+
+          const chFilter = document.getElementById('sb-filter-chapter').value;
+          document.getElementById('ex-title').value = `Class ${first.className} ${first.subject} — ${chFilter !== 'ALL' ? chFilter : first.chapter}`;
+          document.getElementById('ai-class').value = ['6', '7', '8', '9', '10'].includes(first.className) ? first.className : '10';
+          document.getElementById('ai-board').value = first.board || 'WBBSE';
+          document.getElementById('ai-subject').value = ['Physical Science', 'Life Science', 'Mathematics'].includes(first.subject) ? first.subject : 'Physical Science';
+          document.getElementById('ai-lang').value = first.language || 'Bengali';
+          document.getElementById('ex-editing-indicator').classList.add('hidden');
+
+          this.switchTeacherTab('generator');
+          toast(`Loaded ${picked.length} shuffled questions from Sheet Bank!`, 'success');
         },
 
         testAsStudent(code) {
